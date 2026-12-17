@@ -740,3 +740,15 @@ th[aria-sort="descending"] {
   border-radius: 8px;
   background: var(--bg);
 }
+.round-order {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.round-order small {
+  margin-right: auto;
+}
+.round-order button {
+  padding: 7px 12px;
+}

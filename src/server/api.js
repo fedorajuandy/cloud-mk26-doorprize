@@ -1,3 +1,4 @@
+import { liveApi } from "./live.js";
 import { z, ZodError } from "zod";
 import { authenticate, cookie, login, tokenFor } from "./auth.js";
 import { fail, HttpError } from "./errors.js";
@@ -58,6 +59,7 @@ export async function handleApi(request, db) {
           login_bg_image: null,
         },
       );
+    if (resource === "live") return await liveApi(request, db, rawId, action);
     const user = await authenticate(request, db);
     if (resource === "me" && !rawId && method === "GET") return json(user);
     const context = { db, user, resource, rawId, action, method, url, request };

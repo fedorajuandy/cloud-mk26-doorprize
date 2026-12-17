@@ -7,6 +7,8 @@ import { seed } from "../seeds/001_admin.js";
 const directory = await mkdtemp(join(tmpdir(), "mk26-e2e-"));
 Object.assign(process.env, {
   DB_CLIENT: "sqlite",
+  LIVE_DISPLAY_KEY: "test-display",
+  LIVE_API_KEY: "test-upstream",
   DB_FILE: join(directory, "test.sqlite"),
   JWT_SECRET: "browser-test-secret-at-least-thirty-two-characters",
   ADMIN_USERNAME: "testadmin",
